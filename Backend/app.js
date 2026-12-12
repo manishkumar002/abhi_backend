@@ -14,7 +14,9 @@ app.use(
   }),
 );
 
-
+app.get("/test", (req, res) => {
+  res.send("Hello from the backend!");
+});
 app.use("/api", authRoutes);
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
