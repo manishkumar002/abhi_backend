@@ -23,10 +23,12 @@ connectDB();
 
 const server = http.createServer(app);
 
-server.listen(PORT, () => {
-  console.log(`Hi Manish, your server is running at http://localhost:${PORT}`);
+// server.listen(PORT, () => {
+//   console.log(`Hi Manish, your server is running at http://localhost:${PORT}`);
+// });
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`);
 });
-
 process.on("unhandledRejection", (err) => {
   console.error("Unhandled Rejection:", err.message);
   server.close(() => {
