@@ -9,9 +9,13 @@ const app = express();
 app.use(express.json());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://airo.ai",
+      "*",
+    ],
     credentials: true,
-  }),
+  })
 );
 
 app.get("/test", (req, res) => {
@@ -21,19 +25,19 @@ app.use("/api", authRoutes);
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-const frontendDist = path.join(__dirname, "../frontend/dist");
-app.use(express.static(frontendDist));
+// const frontendDist = path.join(__dirname, "../frontend/dist");
+// app.use(express.static(frontendDist));
 
-app.get(/^(?!\/api).*/, (req, res, next) => {
-  if (req.method !== "GET") return next();
-  res.sendFile(path.join(frontendDist, "index.html"), (err) => {
-    if (err) {
-      res.status(200).send(
-        "Frontend not built. Run: npm run build:client OR npm run dev:all",
-      );
-    }
-  });
-});
+// app.get(/^(?!\/api).*/, (req, res, next) => {
+//   if (req.method !== "GET") return next();
+//   res.sendFile(path.join(frontendDist, "index.html"), (err) => {
+//     if (err) {
+//       res.status(200).send(
+//         "Frontend not built. Run: npm run build:client OR npm run dev:all",
+//       );
+//     }
+//   });
+// });
 
 app.use(errorMiddleware);
 
