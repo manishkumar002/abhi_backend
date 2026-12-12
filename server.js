@@ -1,4 +1,4 @@
-require("dotenv").config({ path: "./Backend/.env" });
+require("dotenv").config({ path: ".env" });
 const http = require("http");
 const app = require("./Backend/app");
 const connectDB = require("./Backend/config/db");
