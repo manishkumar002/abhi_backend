@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 8000;
 const cors = require("cors");
 app.use(
   cors({
-    origin: "*",
+    origin: "http://localhost:5173",
     credentials: true,
   }),
 );
