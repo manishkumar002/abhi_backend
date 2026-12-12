@@ -3,7 +3,13 @@ const http = require("http");
 const app = require("./Backend/app");
 const connectDB = require("./Backend/config/db");
 const PORT = process.env.PORT || 8000;
-
+const cors = require("cors");
+app.use(
+  cors({
+    origin: "*",
+    credentials: true,
+  }),
+);
 process.on("uncaughtException", (err) => {
   console.error("Uncaught Exception:", err.message);
   process.exit(1);
